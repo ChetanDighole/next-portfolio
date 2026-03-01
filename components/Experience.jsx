@@ -1,7 +1,7 @@
 import Image from "next/image";
 import lemonyellowLogo from "@/public/images/lemon_yellow_logo.svg";
 import cognizantLogo from "@/public/images/cognizant_logo.png";
-import signzy from "@/public/images/signzyLogo.svg";
+import signzy from "@/public/images/signzyLogo.png";
 
 export default async function Experience() {
   return (
@@ -24,7 +24,11 @@ export default async function Experience() {
               target="_blank"
               href="https://www.signzy.com/"
             >
-              <Image alt="img" src={signzy} className="w-48 lg:w-80" />
+              <Image
+                alt="img"
+                src={signzy}
+                className="w-48 lg:w-80 max-h-[60px]"
+              />
               <div className="hidden md:flex w-4 h-[2px] bg-black"></div>
               <div className="hidden md:flex text-lg md:text-3xl">
                 Software Development Engineer
@@ -185,7 +189,11 @@ export default async function Experience() {
               target="_blank"
               href="https://www.cognizant.com/in/en"
             >
-              <Image alt="img" src={cognizantLogo} className="w-48 lg:w-80" />
+              <Image
+                alt="img"
+                src={cognizantLogo}
+                className="w-48 lg:w-80 max-h-[60px]"
+              />
               <div className="hidden md:flex w-4 h-[2px] bg-black"></div>
               <div className="hidden md:flex text-lg md:text-3xl">
                 Java Full-Stack Developer

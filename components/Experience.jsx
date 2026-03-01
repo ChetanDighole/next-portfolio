@@ -15,7 +15,7 @@ export default async function Experience() {
 
       {/* signzy */}
 
-      <div className="border border-gray-300 rounded-lg shadow-md w-full p-4 flex flex-col gap-2 mt-6">
+      <div className="border border-gray-300 rounded-lg shadow-md w-full p-4 flex flex-col gap-2 mt-6 transition-transform duration-300 hover:scale-105">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
           <div>
             <a
@@ -78,7 +78,7 @@ export default async function Experience() {
 
       {/* lemon yellow */}
 
-      <div className="border w-full p-4 flex flex-col gap-2 border-gray-300 rounded-lg shadow-md">
+      <div className="border w-full p-4 flex flex-col gap-2 border-gray-300 rounded-lg shadow-md mt-6 transition-transform duration-300 hover:scale-105">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
           <div className="flex items-center gap-4">
             <a
@@ -180,7 +180,7 @@ export default async function Experience() {
 
       {/* cognizant */}
 
-      <div className="border border-gray-300 rounded-lg shadow-md w-full p-4 flex flex-col gap-2 mt-6">
+      <div className="border border-gray-300 rounded-lg shadow-md w-full p-4 flex flex-col gap-2 mt-6 transition-transform duration-300 hover:scale-105">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
           <div>
             <a

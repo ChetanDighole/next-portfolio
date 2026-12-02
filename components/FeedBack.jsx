@@ -1,4 +1,5 @@
 import FeedbackCard from "@/components/FeedBackCard";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function FeedBack() {
   const feedbacks = [
@@ -9,25 +10,24 @@ export default function FeedBack() {
       feedback:
         "I have worked with Chetan on our current onboarding project -Optimus. Chetan is a hands on software engineer with good knowledge of coding and troubleshooting. He understands client requirement quickly and is able to come up with good solutions. Good member to have in your development team. Wishing you the very best Chetan!!",
       link: "https://www.linkedin.com/in/chetandighole/",
-    },
+    }
   ];
 
   return (
-    <div className="px-4 lg:px-16 py-16">
-      {/* Section Title */}
-      <div className="text-3xl md:text-5xl font-light">Proof in People</div>
+    <section id="feedback" className="section">
+      <SectionHeading
+        title="Proof in People"
+        subtitle="When impact is reflected through other's words."
+      />
 
-      <div className="flex flex-col md:flex-row items-start md:items-center gap-4 font-[400] md:font-[500] text-[16px] md:text-[20px] pb-10 md:pb-[116px] lg:pb-16">
-        When impact is reflected through other&apos;s words.
-        <span className="bg-[#9E9E9E] h-[1px] w-full md:w-[273px] opacity-40"></span>
-      </div>
-
-      {/* Grid */}
-      <div className="grid md:grid-cols-2 gap-8">
+      {/* one row that scrolls sideways, cards snap into place. The negative margin lets the row
+          run to the screen edge on phones; the vertical padding leaves room for the card shadow.
+          items-start: each card keeps its own height, so "Read more" on one doesn't stretch the others. */}
+      <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-6 overflow-x-auto px-4 pb-4 pt-2 [scrollbar-width:thin] md:-mx-8 md:scroll-px-8 md:px-8">
         {feedbacks.map((item, index) => (
           <FeedbackCard key={index} {...item} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

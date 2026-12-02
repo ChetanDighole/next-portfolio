@@ -9,14 +9,95 @@ body{
   margin: 0;
 }
 
+@layer components {
+  /* public page: one section = centered column with vertical rhythm; scroll-mt clears the sticky navbar on anchor jumps */
+  .section {
+    @apply mx-auto max-w-6xl scroll-mt-16 px-4 py-12 md:px-8 md:py-16;
+  }
+  /* public page: white card used by experience, feedback, projects, certifications */
+  .card {
+    @apply rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:shadow-lg;
+  }
+
+  /* buttons, shared by the public page and the admin panel */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900;
+  }
+
+  /* admin panel primitives, shared by app/admin/page.tsx and AdminCertification.jsx */
+  .admin-card {
+    @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm;
+  }
+  .admin-label {
+    @apply text-sm font-medium text-gray-700;
+  }
+  .admin-input {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900;
+  }
+  .admin-file {
+    @apply block w-full text-sm text-gray-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-200 file:px-3 file:py-2 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-300;
+  }
+  .admin-table {
+    @apply w-full text-left text-sm;
+  }
+  .admin-table th {
+    @apply border-t border-gray-200 bg-gray-50 px-4 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 md:px-6;
+  }
+  .admin-table td {
+    @apply border-t border-gray-100 px-4 py-3 text-gray-700 md:px-6;
+  }
+  .admin-table tbody tr {
+    @apply transition-colors hover:bg-gray-50;
+  }
+}
+
 .mainImageClass {
   clip-path: polygon(0 0, 100% 0, 100% 20%, 100% 80%, 85% 100%, 85% 100%, 0 85%, 0% 20%);
 
-  filter : drop-shadow(16px 16px 10px black);
+  filter : drop-shadow(12px 16px 18px rgb(0 0 0 / 0.45));
 }
 
 .scrollbarElement::-webkit-scrollbar {
   width: 0;
   height: 0;
   background-color: transparent;
+}
+
+/* faint dot grid behind the hero, fading out toward the edges */
+.hero-grid {
+  background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 15%, transparent 100%);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* all motion is skipped for visitors who ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* hero fades up on load */
+  .hero-in {
+    animation: reveal 0.8s ease-out both;
+  }
+
+  /* sections fade up as they scroll into view. CSS only: browsers without scroll-driven animations simply show them */
+  @supports (animation-timeline: view()) {
+    .section {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }

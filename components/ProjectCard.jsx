@@ -5,52 +5,44 @@ import { useState } from "react";
 export default function ProjectCards({ title, description, techStack, image, liveLink, sourceCode }) {
     const [toggle, setToggle] = useState(false)
     return (
-        <div
-            className="bg-white rounded-lg shadow-lg overflow-hidden transition transform hover:scale-105"
-        >
-            <Image
-                src={image}
-                alt={title}
-                width={500}
-                height={300}
-                className="w-full h-48 object-cover"
-            />
+        <div className="card group overflow-hidden hover:-translate-y-1">
+            <div className="overflow-hidden border-b border-gray-100">
+                <Image
+                    src={image}
+                    alt={title}
+                    width={500}
+                    height={300}
+                    className="h-48 w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+            </div>
             <div className="p-6">
-                <h3 className="text-2xl font-semibold mb-2">{title}</h3>
-                <p className={`text-gray-700 mb-4 ${!toggle ? "max-h-24 overflow-hidden" : ""}`}>
+                <h3 className="text-xl font-semibold">{title}</h3>
 
-                    {
-                        (description.length > 200) ?
-                            !toggle ?
-
-                                (<>
-                                    {description.slice(0, 100) + " "}
-                                    <span
-                                        className="text-blue-600 font-medium cursor-pointer"
-                                        onClick={() => setToggle(!toggle)}
-                                    >
-                                        ...read
-                                    </span>
-                                </>) : (description)
-                            : (description)
-
-                    }
-
+                {/* collapsed = first three lines, cut by CSS */}
+                <p className={`mt-2 text-gray-600 ${toggle ? "" : "line-clamp-3"}`}>
+                    {description}
                 </p>
-                <div className="mb-4">
-                    <h4 className="text-lg font-medium">Tech Stack:</h4>
-                    <ul className="list-disc list-inside text-gray-600">
-                        {techStack.map((tech, i) => (
-                            <li key={i}>{tech}</li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="flex space-x-4">
+                {description.length > 200 && (
+                    <button
+                        className="mt-1 w-max text-sm font-medium text-gray-900 underline underline-offset-4"
+                        onClick={() => setToggle(!toggle)}
+                    >
+                        {toggle ? "Show less" : "Read more"}
+                    </button>
+                )}
+
+                <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-2">
+                    {techStack.map((tech, i) => (
+                        <li key={i} className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">{tech}</li>
+                    ))}
+                </ul>
+
+                <div className="flex gap-3 pt-6">
                     <a
                         href={liveLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:underline"
+                        className="btn flex-1"
                     >
                         Live Demo
                     </a>
@@ -58,7 +50,7 @@ export default function ProjectCards({ title, description, techStack, image, liv
                         href={sourceCode}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:underline"
+                        className="btn-outline flex-1"
                     >
                         Source Code
                     </a>

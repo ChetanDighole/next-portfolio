@@ -5,7 +5,7 @@ import "./globals.css";
 import MainImg from "@/public/images/mainImage.png";
 
 const roboto = Roboto({
-  weight: ["400", "500", "900", "700"],
+  weight: ["300", "400", "500", "900", "700"],
   subsets: ["latin"],
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={roboto.className}>{children}</body>
+      <body className={`${roboto.className} text-gray-900 antialiased`}>{children}</body>
     </html>
   );
 }

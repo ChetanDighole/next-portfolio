@@ -5,6 +5,8 @@ export default function AdminCertification() {
     //hooks
     const [allCertification, setAllCertification] = useState([])
     const [certificationForm, setCertificationForm] = useState(false)
+    // id of the certification being edited, null when the form is adding a new one
+    const [editingCertificationId, setEditingCertificationId] = useState(null)
     const [certificationFormData, setcertificationFormData] = useState({
         certificationName: "",
         certificationOrder: "",
@@ -61,22 +63,44 @@ export default function AdminCertification() {
         form.append("description", certificationFormData.certificationDesc);
 
         try {
-            const res = await fetch("/api/certification", {
-                method: "POST",
-                body: form,
-            });
+            const res = await fetch(
+                editingCertificationId ? `/api/certification/${editingCertificationId}` : "/api/certification",
+                {
+                    method: editingCertificationId ? "PUT" : "POST",
+                    body: form,
+                }
+            );
 
             if (res.status === 200) {
-                setcertificationFormData({
-                    certificationName: "",
-                    certificationOrder: "",
-                    certificationImg: "",
-                    certificationDesc: "",
-                });
+                if (editingCertificationId) setCertificationForm(false);
+                resetCertificationForm();
             }
         } catch (error) {
             console.log(error);
         }
+    }
+
+    function resetCertificationForm() {
+        setcertificationFormData({
+            certificationName: "",
+            certificationOrder: "",
+            certificationImg: "",
+            certificationDesc: "",
+        });
+        setEditingCertificationId(null);
+    }
+
+    // opens the add form prefilled with the row; image stays empty = keep the current one
+    function editCertification(certification) {
+        setcertificationFormData({
+            certificationName: certification.title,
+            certificationOrder: String(certification.order),
+            certificationImg: "",
+            certificationDesc: certification.description,
+        });
+        setEditingCertificationId(certification.id);
+        setCertificationForm(true);
+        document.getElementById("certifications")?.scrollIntoView({ behavior: "smooth" });
     }
 
     // delete certification function
@@ -100,121 +124,151 @@ export default function AdminCertification() {
     }
 
     return (
-        <div className="flex flex-col gap-2 md:gap-4">
-            <div className="flex justify-between items-center">
-                <div id="skills" className="text-xl font-bold">
-                    Add Certification
+        <section className="admin-card">
+            <div className="flex items-center justify-between px-4 py-4 md:px-6">
+                <div className="flex items-center gap-2">
+                    <h2 id="certifications" className="scroll-mt-20 text-lg font-semibold text-gray-900">
+                        Certifications
+                    </h2>
+                    <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+                        {allCertification.length}
+                    </span>
                 </div>
                 <button
-                    className="bg-blue-500 text-white w-max p-2"
-                    onClick={() => setCertificationForm(!certificationForm)}
+                    className={certificationForm ? "btn-outline" : "btn"}
+                    onClick={() => {
+                        if (editingCertificationId) resetCertificationForm();
+                        setCertificationForm(!certificationForm);
+                    }}
                 >
-                    add certification
+                    {certificationForm ? "Cancel" : "Add certification"}
                 </button>
             </div>
 
-            {/* form for skills starts */}
+            {/* form for certification starts */}
             {certificationForm ? (
-                <div className="flex flex-col gap-3">
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="certificationName">Enter certification name</label>
+                <div className="grid gap-4 border-t border-gray-200 bg-gray-50 px-4 py-5 md:grid-cols-2 md:px-6">
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="certificationName" className="admin-label">Certification name</label>
                         <input
+                            id="certificationName"
                             name="certificationName"
                             type="text"
-                            className="w-max p-2 border border-black"
-                            placeholder="enter name"
+                            className="admin-input"
+                            placeholder="e.g. AWS Cloud Practitioner"
                             onChange={handleCertificationChange}
                             value={certificationFormData.certificationName}
                         />
                     </div>
 
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="certificationDesc">Enter certification description</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="certificationDesc" className="admin-label">Description</label>
                         <input
+                            id="certificationDesc"
                             name="certificationDesc"
                             type="text"
-                            className="w-max p-2 border border-black"
-                            placeholder="enter description"
+                            className="admin-input"
+                            placeholder="Short description"
                             onChange={handleCertificationChange}
                             value={certificationFormData.certificationDesc}
                         />
                     </div>
 
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="certificationImg">Add Image</label>
-                        <input name="certificationImg" type="file" onChange={handleCertificationChange} />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="certificationOrder">Enter Order</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="certificationImg" className="admin-label">
+                            {editingCertificationId ? "Replace image (optional)" : "Image"}
+                        </label>
+                        {/* key remounts the input so a file picked for another row doesn't linger */}
                         <input
+                            key={editingCertificationId ?? "new"}
+                            id="certificationImg"
+                            name="certificationImg"
+                            type="file"
+                            className="admin-file"
+                            onChange={handleCertificationChange}
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="certificationOrder" className="admin-label">Order</label>
+                        <input
+                            id="certificationOrder"
                             name="certificationOrder"
                             type="number"
-                            className="w-max p-2 border border-black"
-                            placeholder="enter number"
+                            className="admin-input"
+                            placeholder="e.g. 1"
                             onChange={handleCertificationChange}
                             value={certificationFormData.certificationOrder}
                         />
                     </div>
-                    <button
-                        className="bg-blue-500 text-white w-max p-2"
-                        onClick={() => handleCertication()}
-                    >
-                        Submit
-                    </button>
+                    <div className="md:col-span-2">
+                        <button className="btn" onClick={() => handleCertication()}>
+                            {editingCertificationId ? "Update certification" : "Save certification"}
+                        </button>
+                    </div>
                 </div>
             ) : (
                 <></>
             )}
-            {/* form for skills ends */}
+            {/* form for certification ends */}
 
-            <div className="flex flex-col gap-3">
-                <div className="grid grid-cols-6 gap-1 items-center">
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        ID.
-                    </div>
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        Title
-                    </div>
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        Desc.
-                    </div>
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        URL
-                    </div>
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        Order
-                    </div>
-                    <div className="font-semibold text-base md:text-lg text-center">
-                        Actions
-                    </div>
-                </div>
-                {allCertification.map((eachEle, index) => (
-                    <div
-                        key={index}
-                        className="grid grid-cols-6 gap-1 border border-black p-1 items-center"
-                    >
-                        <div className="text-center">{eachEle.id}</div>
-                        <div className="text-center">{eachEle.title}</div>
-                        <div className="text-center">{eachEle.description}</div>
-                        <div className="text-center">
-                            {eachEle.image ? (
-                                <a href={eachEle.image} className="underline text-blue-600">
-                                    Image URL
-                                </a>
-                            ) : (
-                                "-"
-                            )}
-                        </div>
-                        <div className="text-center">{eachEle.order}</div>
-                        <div
-                            className="text-red-800 font-semibold text-center cursor-pointer underline"
-                            onClick={() => deleteCertificationFunc(eachEle.id)}
-                        >
-                            Delete
-                        </div>
-                    </div>
-                ))}
+            <div className="overflow-x-auto">
+                <table className="admin-table min-w-[640px]">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Order</th>
+                            <th className="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {allCertification.map((eachEle) => (
+                            <tr key={eachEle.id}>
+                                <td className="tabular-nums text-gray-500">{eachEle.id}</td>
+                                <td>
+                                    <div className="flex items-center gap-3">
+                                        {/* ponytail: plain <img>, not next/image — a row with a bad image URL must not crash the admin */}
+                                        {eachEle.image ? (
+                                            <a href={eachEle.image} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                <img
+                                                    src={eachEle.image}
+                                                    alt={`${eachEle.title} image`}
+                                                    className="h-9 w-14 rounded-md border border-gray-200 bg-white object-cover"
+                                                />
+                                            </a>
+                                        ) : (
+                                            <div className="h-9 w-14 shrink-0 rounded-md border border-dashed border-gray-300" />
+                                        )}
+                                        <span className="font-medium text-gray-900">{eachEle.title}</span>
+                                    </div>
+                                </td>
+                                <td className="max-w-xs">
+                                    <p className="line-clamp-2 text-gray-500" title={eachEle.description}>
+                                        {eachEle.description || "-"}
+                                    </p>
+                                </td>
+                                <td className="tabular-nums">{eachEle.order}</td>
+                                <td className="whitespace-nowrap text-right">
+                                    <button
+                                        className="rounded-md px-2 py-1 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                                        onClick={() => editCertification(eachEle)}
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        className="rounded-md px-2 py-1 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                                        onClick={() => deleteCertificationFunc(eachEle.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
-        </div>
+        </section>
     )
 }

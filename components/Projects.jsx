@@ -2,6 +2,7 @@ import projectImg from '@/public/images/project/taskMaster.png'
 import dynamicQrImg from '@/public/images/dynamicqr.png'
 import ProjectCards from '@/components/ProjectCard'
 import AtoZ from "@/public/images/atoz.jpg"
+import SectionHeading from "@/components/SectionHeading"
 
 export default function Projects() {
     const projects = [
@@ -31,17 +32,16 @@ export default function Projects() {
         },
     ];
     return (
-        <div className="px-4 lg:px-16 pt-7 pb-14">
-            <div className="text-3xl md:text-5xl font-light">Built with Purpose</div>
-
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 font-[400] md:font-[500] text-[16px] md:text-[20px] pb-10 md:pb-[116px] lg:pb-16">
-                Projects that Blend Functionality with Creativity.
-                <span className="bg-[#9E9E9E] h-[1px] w-full md:w-[273px] opacity-40"></span>
-            </div>
+        <section id="projects" className="section">
+            <SectionHeading
+                title="Built with Purpose"
+                subtitle="Projects that Blend Functionality with Creativity."
+            />
 
             <div className="flex flex-col gap-6">
 
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 items-start">
+                {/* items-start: each card keeps its own height, so "Read more" on one doesn't stretch the others */}
+                <div className="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {projects.map((project, index) => (
                         <ProjectCards {...project} key={index} />
                     ))}
@@ -49,13 +49,13 @@ export default function Projects() {
 
 
                 <div className='flex items-center justify-center mt-4'>
-                    <a href='https://github.com/ChetanDighole' target="_blank" rel="noopener noreferrer">
-                        <h1 className='underline underline-offset-2'>...more on github</h1>
+                    <a className="btn-outline px-6 py-3 text-base" href='https://github.com/ChetanDighole' target="_blank" rel="noopener noreferrer">
+                        More on GitHub →
                     </a>
                 </div>
 
             </div>
 
-        </div>
+        </section>
     )
 }

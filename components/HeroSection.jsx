@@ -5,19 +5,27 @@ import India from '@/public/images/india.svg'
 export default function HeroSection() {
 
     return (
-        <div className="flex flex-col lg:flex-row items-center justify-center lg:h-[80vh] gap-x-14 mt-4 px-4 lg:px-0">
+        <section className="relative isolate overflow-hidden">
+            <div aria-hidden className="hero-grid absolute inset-0 -z-10"></div>
 
-            <Image alt='Hero Image' src={MainImage} className='mainImageClass' />
+            {/* 4rem = navbar height, so navbar + hero fill the first screen on desktop */}
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-8 px-4 py-10 md:px-8 lg:min-h-[calc(100vh-4rem)] lg:flex-row lg:gap-16 lg:py-0">
 
-            <div className='mt-6 lg:mt-0'>
-                <p className='text-[#9E9E9E] text-lg md:text-xl lg:text-3xl font-light'>Hi there! I am</p>
-                {/* <h1 className='text-[32px] md:text-[46px] lg:text-[64px] font-semibold' >CHETAN DIGHOLE</h1> */}
-                <h1 className='text-4xl md:text-6xl font-light' >CHETAN DIGHOLE</h1>
-                {/* <p className='text-xl md:text-2xl lg:text-3xl font-medium'>Full-Stack Web Developer</p> */}
-                <p className='font-[400] md:font-[500] text-[24px] md:text-[28px]'>Full-Stack Web Developer</p>
-                <p className='text-lg md:text-xl font-normal'> Bringing websites to life, one pixel at a time.</p>
-                <p className='text-lg md:text-xl font-normal flex items-center gap-2'>Mumbai, India <Image alt='heart' src={India} className='w-7 h-7' /></p>
+                <Image alt='Chetan Dighole' src={MainImage} priority className='mainImageClass hero-in h-auto w-72 md:w-96 lg:w-[440px]' />
+
+                <div className='hero-in text-center [animation-delay:150ms] lg:text-left'>
+                    <p className='text-sm font-medium uppercase tracking-[0.25em] text-gray-500 md:text-base'>Hi there! I am</p>
+                    <h1 className='mt-3 text-5xl font-bold tracking-tight md:text-6xl'>CHETAN DIGHOLE</h1>
+                    <p className='mt-3 text-2xl font-medium md:text-3xl'>Full-Stack Web Developer</p>
+                    <p className='mt-4 text-lg text-gray-600 md:text-xl'>Bringing websites to life, one pixel at a time.</p>
+                    <p className='mt-1 flex items-center justify-center gap-2 text-lg text-gray-600 md:text-xl lg:justify-start'>Mumbai, India <Image alt='Indian flag' src={India} className='h-7 w-7' /></p>
+
+                    <div className='mt-8 flex flex-wrap justify-center gap-3 lg:justify-start'>
+                        {/* <a href='#projects' className='btn px-6 py-3 text-base'>View my work</a> */}
+                        <a href='#contact' className='btn-outline px-6 py-3 text-base'>Get in touch</a>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
     )
 }

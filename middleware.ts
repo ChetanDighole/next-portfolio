@@ -12,5 +12,6 @@ export async function middleware(req) {
 }
 
 export const config = {
-  matcher: ["/api/skill", "/api/certification"],
+  // :path* also covers /api/skill/[id] and /api/certification/[id] (update, delete)
+  matcher: ["/api/skill/:path*", "/api/certification/:path*"],
 };

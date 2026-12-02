@@ -10,11 +10,9 @@ import FeedBack from "@/components/FeedBack";
 export default function Home() {
   return (
     <div className="">
-      <div className="h-auto lg:h-screen w-full">
-        <NavBar />
+      <NavBar />
 
-        <HeroSection />
-      </div>
+      <HeroSection />
 
       <Skills />
 

@@ -2,25 +2,30 @@ import Image from "next/image"
 import Logo from '@/public/images/logo.png'
 import LinkedInLogo from '@/public/images/linkedin.png'
 
+// each label links to the section with the same lowercase id
+const links = ["Skills", "Experience", "Projects", "Certifications", "Contact"]
+
 export default function NavBar() {
     return (
-        <div className="px-4 lg:px-16 flex justify-between items-center py-4 lg:py-1">
-            {/* logo */}
-            <div className="w-10 h-10 lg:w-16 lg:h-16 cursor-pointer">
-                <a className="w-full h-full" href='/'>
-                    <Image alt="logo" src={Logo} className="w-full h-full" />
+        <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f5f5f5]/80 backdrop-blur">
+            <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
+                {/* logo */}
+                <a className="h-10 w-10" href='/'>
+                    <Image alt="logo" src={Logo} className="h-full w-full" />
                 </a>
-            </div>
-            <div className="hidden lg:flex items-center gap-6 lg:gap-6">
-                {/* <div className="w-6 h-6 lg:w-10 lg:h-10">
-                    <Image alt="github" className="w-full h-full invert" src={GithubLogo} />
-                </div> */}
-                <div className="w-6 h-6 lg:w-10 lg:h-10">
-                    <a className="w-full h-full" href='https://www.linkedin.com/in/chetan-dighole-197b80205/' target="_blank" rel="noopener noreferrer">
-                        <Image alt="linkedin" className="w-full h-full" src={LinkedInLogo} />
-                    </a>
+
+                <div className="hidden items-center gap-8 text-sm font-medium text-gray-600 md:flex">
+                    {links.map((link) => (
+                        <a key={link} href={`#${link.toLowerCase()}`} className="transition-colors hover:text-gray-900">
+                            {link}
+                        </a>
+                    ))}
                 </div>
-            </div>
-        </div>
+
+                <a className="h-8 w-8 transition-opacity hover:opacity-60" href='https://www.linkedin.com/in/chetan-dighole-197b80205/' target="_blank" rel="noopener noreferrer">
+                    <Image alt="linkedin" className="h-full w-full" src={LinkedInLogo} />
+                </a>
+            </nav>
+        </header>
     )
 }

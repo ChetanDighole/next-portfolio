@@ -101,7 +101,7 @@ export default async function Experience() {
           company="Lemon Yellow LLP"
           href="https://www.lemonyellow.design/"
           role="Frontend Developer"
-          period="May 2023 - Present"
+          period="May 2023 - November 2024"
         >
           <li>
             As <B>project owner</B>, developed a user-focused <B>Angular.js</B>{" "}
